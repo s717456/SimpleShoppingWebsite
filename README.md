@@ -358,5 +358,145 @@ GitHub：
 https://github.com/s717456
 
 ---
+## Screenshots
+
+### 1. Home Page（首頁）
+
+![Home](images/home.png)
+
+系統首頁，提供會員登入、商品瀏覽與功能導覽入口。
+
+---
+
+### 2. Login Page（會員登入）
+
+![Login](images/login.png)
+
+會員登入頁面，驗證帳號密碼並建立 Session。
+
+功能：
+
+* 會員登入
+* 登入驗證
+* Session 建立
+* 登入失敗提示
+
+---
+
+### 3. Register Page（會員註冊）
+
+![Register](images/register.png)
+
+新會員註冊頁面。
+
+功能：
+
+* 建立會員帳號
+* 輸入基本資料
+* 密碼加密儲存
+* 資料驗證
+
+---
+
+### 4. Product List（商品列表）
+
+![Products](images/products.png)
+
+顯示所有商品資訊。
+
+功能：
+
+* 商品瀏覽
+* 商品價格顯示
+* 商品描述顯示
+* 加入購物車
+
+---
+
+### 5. Shopping Cart（購物車）
+
+![Cart](images/cart.png)
+
+購物車管理頁面。
+
+功能：
+
+* 查看購物車內容
+* 修改商品數量
+* 刪除商品
+* 計算總金額
+* 進行結帳
+
+---
+
+### 6. Checkout Success（結帳完成）
+
+![Checkout](images/checkout-success.png)
+
+完成購物流程後顯示的成功頁面。
+
+功能：
+
+* 顯示訂單完成訊息
+* 清空購物車 Session
+* 返回商品頁面
+
+---
+
+### 7. Member Form（會員資料維護）
+
+![MemberForm](images/member-form.png)
+
+新增與修改會員資料頁面。
+
+功能：
+
+* 新增會員
+* 修改會員資料
+* 表單驗證
+
+---
+
+### 8. Member Management（會員管理）
+
+![MemberList](images/member-list.png)
+
+會員資料管理頁面。
+
+功能：
+
+* 查詢會員
+* 修改會員
+* 刪除會員
+* CRUD 管理
+
+---
+
+## System Flow
+
+```text
+首頁
+ │
+ ├── 會員登入
+ │       │
+ │       └── 商品列表
+ │               │
+ │               ├── 加入購物車
+ │               │
+ │               └── 購物車
+ │                       │
+ │                       └── 結帳完成
+ │
+ └── 會員註冊
+```
+images/
+├── home.png
+├── login.png
+├── register.png
+├── products.png
+├── cart.png
+├── checkout-success.png
+├── member-form.png
+└── member-list.png
 
 此專案為 Java Web MVC 架構學習作品，展示會員系統、商品管理與購物車功能的完整開發流程。
