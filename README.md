@@ -499,4 +499,42 @@ images/
 ├── member-form.png
 └── member-list.png
 
+## ER Diagram
+
+目前資料庫包含兩個主要資料表：
+
+- `member`：會員資料
+- `product`：商品資料
+
+```mermaid
+erDiagram
+    MEMBER {
+        INT id PK
+        VARCHAR name
+        VARCHAR username UK
+        VARCHAR password
+        VARCHAR address
+        VARCHAR phone
+        TIMESTAMP created_at
+    }
+
+    PRODUCT {
+        INT id PK
+        VARCHAR name
+        INT price
+        INT stock
+        VARCHAR description
+    }
+```
+
+### Table Description
+
+| Table | Description |
+|---|---|
+| `member` | 儲存會員基本資料、登入帳號與加密後密碼 |
+| `product` | 儲存商品名稱、價格、庫存與商品描述 |
+
+> Note:  
+> 目前購物車資料是使用 Session 暫存，尚未建立 `cart` 或 `order` 資料表。
+
 此專案為 Java Web MVC 架構學習作品，展示會員系統、商品管理與購物車功能的完整開發流程。
