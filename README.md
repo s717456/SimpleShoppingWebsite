@@ -1,2 +1,2 @@
 # SimpleShoppingWebsite
-線上交易商城與會員管理系統
+線上購物商城與會員管理系統
