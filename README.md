@@ -304,23 +304,83 @@ http://localhost:8080/SimpleShoppingWebsite
 
 ## MVC 架構
 
-```text
-Browser
-   │
-   ▼
-Servlet Controller
-   │
-   ▼
-DAO Layer
-   │
-   ▼
-MySQL Database
-   │
-   ▲
-JSP View
+## MVC Architecture
+
+本專案採用 MVC 架構，將畫面顯示、請求處理、商業邏輯與資料存取分層，讓程式結構更清楚、方便維護。
+
+```mermaid
+flowchart TD
+    A[User Browser] --> B[JSP View]
+
+    B --> C[Servlet Controller]
+
+    C --> D[DAO Interface]
+
+    D --> E[DAO Implementation]
+
+    E --> F[DbConnection]
+
+    F --> G[(MySQL Database)]
+
+    G --> F
+    F --> E
+    E --> D
+    D --> C
+    C --> B
+    B --> A
 ```
 
----
+### Layer Description
+
+| Layer | Package / Files | Description |
+|---|---|---|
+| View | `src/main/webapp/frontEnd/*.jsp` | 負責頁面顯示，例如登入、註冊、商品列表與購物車頁面 |
+| Controller | `backEnd.controller` | 接收使用者請求，呼叫 DAO 處理資料，最後轉發到 JSP |
+| DAO Interface | `backEnd.dao` | 定義資料存取方法，例如會員與商品查詢 |
+| DAO Implementation | `backEnd.dao.impl` | 實作 JDBC 資料庫操作 |
+| Utility | `backEnd.util` | 提供資料庫連線、密碼加密與購物車工具 |
+| Database | MySQL | 儲存會員與商品資料 |
+
+### Request Flow
+
+```text
+User Browser
+    ↓
+JSP Page
+    ↓
+Servlet Controller
+    ↓
+DAO
+    ↓
+MySQL
+    ↓
+DAO
+    ↓
+Servlet Controller
+    ↓
+JSP Page
+    ↓
+User Browser
+```
+
+### Example Flow: Product List
+
+```mermaid
+sequenceDiagram
+    participant User as User Browser
+    participant JSP as products.jsp
+    participant Controller as ProductListController
+    participant DAO as ProductDaoImpl
+    participant DB as MySQL
+
+    User->>Controller: Request product list
+    Controller->>DAO: findAll()
+    DAO->>DB: SELECT * FROM product
+    DB-->>DAO: Product data
+    DAO-->>Controller: List<Product>
+    Controller-->>JSP: Forward productList
+    JSP-->>User: Display products
+```
 
 ## 學習重點
 
